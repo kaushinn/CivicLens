@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name":"CivicLens phone + Mac demo","type":"node-terminal","request":"launch","cwd":"${workspaceFolder}","command":"bash scripts/run-demo.sh"},
+    {
+      "name": "CivicLens on my Mac",
+      "type": "node-terminal",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "command": "bash scripts/dev-mac.sh"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "civiclens",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=static/app.js --legal-comments=eof"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.2"
+  }
+}

@@ -1,0 +1,14 @@
+.env
+.venv
+node_modules
+__pycache__
+.git
+static/app.js
+*.dump
+*.zip
+backups
+**/__pycache__
+**/*.pyc
+.venv-native/
+static/leaflet/
+static/app.js.map

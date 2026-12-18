@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: civic
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run ./start.command to initialize}
+    volumes:
+      - reports:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic -d civic"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment: &app_env
+      PGHOST: db
+      PGDATABASE: civic
+      PGUSER: civic
+      PGPASSWORD: ${DB_PASSWORD}
+      OFFICER_PASSWORD: ${OFFICER_PASSWORD:?Run ./start.command to initialize}
+      SECRET_KEY: ${SECRET_KEY:?Run ./start.command to initialize}
+      AI_PROVIDER: ollama
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      VISION_MODEL: ${VISION_MODEL:-gpt-4o-mini}
+    depends_on:
+      db:
+        condition: service_healthy
+  worker:
+    build: .
+    command: ["python", "worker.py"]
+    environment: *app_env
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+volumes:
+  models:
+  reports:
